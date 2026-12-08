@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ضيعة البقالي — El Bakkali Farm ERP</title>
+<meta name="theme-color" content="#1B4332">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ضيعة البقالي">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --green:#1B4332;--green2:#2D6A4F;--green-soft:#E8F3EC;
+  --gold:#D4AF37;--gold-soft:#FBF5DF;
+  --brown:#6F4E37;--cream:#FAF7F2;--card:#FFFFFF;
+  --text:#1E293B;--muted:#64748B;--border:#E2E8F0;
+  --danger:#C62828;--danger-soft:#FFEBEE;--ok:#1B7A43;--ok-soft:#E6F7ED;--warn:#B45309;--warn-soft:#FEF3C7;
+  --radius:14px;--shadow:0 4px 14px rgba(27,67,50,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.55;min-height:100vh;padding-bottom:78px;}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 3px 12px rgba(0,0,0,0.14);}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid var(--gold);flex-shrink:0;}
+.brand h1{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand small{display:block;font-size:11px;color:#D8F3DC;opacity:0.95;}
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.sync-pill{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;display:inline-block;}
+.sync-dot.offline{background:#FBBF24;}
+/* Desktop Layout */
+.layout{max-width:1180px;margin:0 auto;padding:14px;}
+.tabs-nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.tab-btn{background:#fff;border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s;box-shadow:0 2px 6px rgba(0,0,0,0.03);}
+.tab-btn.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 10px rgba(27,67,50,0.22);}
+/* Views */
+.view{display:none;animation:fade .18s ease;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+/* Cards & Grid */
+.grid{display:grid;gap:12px;}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));}.g3{grid-template-columns:1fr;}}
+@media(max-width:600px){.g2{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:12px;}
+.card-title{font-size:15px;font-weight:800;color:var(--green);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.kpi{background:#fff;border:1px solid var(--border);border-right:4px solid var(--green);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);}
+.kpi.gold{border-right-color:var(--gold);}
+.kpi.brown{border-right-color:var(--brown);}
+.kpi.ok{border-right-color:var(--ok);}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:700;}
+.kpi .val{font-size:21px;font-weight:900;color:var(--green);margin-top:4px;}
+.kpi .sub{font-size:11px;color:var(--muted);margin-top:2px;}
+/* Forms & Buttons */
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px;}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-family:inherit;background:#fff;color:var(--text);}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,0.12);}
+.btn{background:var(--green);color:#fff;border:none;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;}
+.btn:hover{opacity:.92;}
+.btn-gold{background:var(--gold);color:#1B2E22;}
+.btn-brown{background:var(--brown);color:#fff;}
+.btn-outline{background:#fff;color:var(--green);border:1px solid var(--green);}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+/* Badges & Progress */
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;}
+.b-ok{background:var(--ok-soft);color:var(--ok);}
+.b-warn{background:var(--warn-soft);color:var(--warn);}
+.b-danger{background:var(--danger-soft);color:var(--danger);}
+.b-gold{background:var(--gold-soft);color:#8A6D14;}
+.b-green{background:var(--green-soft);color:var(--green);}
+.progress{height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:6px 0;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px;transition:.3s;}
+/* Tables */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right;}
+th{background:var(--green-soft);color:var(--green);font-weight:800;white-space:nowrap;}
+/* Solar Chart */
+.chart-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:145px;padding-top:16px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;}
+.bar-stack{width:100%;max-width:26px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px 6px 0 0;overflow:hidden;}
+.bar-art{background:#2563EB;}
+.bar-nat{background:#F59E0B;}
+.bar-lbl{font-size:10px;color:var(--muted);margin-top:4px;font-weight:700;}
+/* Bottom Mobile Nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px;box-shadow:0 -3px 12px rgba(0,0,0,0.06);}
+.bnav-btn{background:none;border:none;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 2px;border-radius:8px;}
+.bnav-btn span.ico{font-size:17px;}
+.bnav-btn.active{color:var(--green);background:var(--green-soft);}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.62);z-index:80;display:none;align-items:center;justify-content:center;padding:14px;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.28);}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.close-btn{background:#F1F5F9;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;font-weight:800;}
+/* Toast */
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:95;display:none;box-shadow:0 8px 20px rgba(0,0,0,0.22);max-width:92%;text-align:center;}
+.toast.show{display:block;}
+/* Trust QR Card */
+.qr-card{border:2px solid var(--gold);border-radius:16px;padding:16px;background:linear-gradient(180deg,#fff,var(--cream));text-align:center;max-width:360px;margin:0 auto;}
+.qr-card img.qr-logo{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);background:#fff;margin-bottom:8px;}
+.code-area{width:100%;min-height:280px;background:#0F172A;color:#E2E8F0;font-family:ui-monospace,Consolas,monospace;font-size:12px;direction:ltr;text-align:left;padding:12px;border-radius:12px;border:1px solid #334155;}
+.alert-item{padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.alert-warn{background:var(--warn-soft);color:#92400E;border-right:4px solid #D97706;}
+.alert-ok{background:var(--ok-soft);color:var(--ok);border-right:4px solid var(--ok);}
+.alert-danger{background:var(--danger-soft);color:var(--danger);border-right:4px solid var(--danger);}
+.chat-box{background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:12px;max-height:260px;overflow-y:auto;margin-bottom:10px;}
+.msg{padding:9px 12px;border-radius:12px;margin-bottom:8px;font-size:13px;max-width:92%;}
+.msg.user{background:var(--green);color:#fff;margin-right:auto;}
+.msg.bot{background:#fff;border:1px solid var(--border);margin-left:auto;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="logo.png" alt="El Bakkali Farm" onerror="this.style.display='none'">
+    <div>
+      <h1>ضيعة البقالي — El Bakkali Farm</h1>
+      <small id="topDateSub">فاس / مولاي يعقوب • نظام الإدارة الذكي</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="sync-pill" onclick="openSyncModal()">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">متزامن محلياً</span>
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <nav class="tabs-nav" id="desktopTabs">
+    <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 لوحة القيادة</button>
+    <button class="tab-btn" data-tab="incubators" onclick="switchTab('incubators')">🥚 الفقاسات</button>
+    <button class="tab-btn" data-tab="lighting" onclick="switchTab('lighting')">☀️ محاكي الإضاءة</button>
+    <button class="tab-btn" data-tab="flock" onclick="switchTab('flock')">🐓 القطيع والتغذية</button>
+    <button class="tab-btn" data-tab="finance" onclick="switchTab('finance')">💰 المحاسب الذكي</button>
+    <button class="tab-btn" data-tab="vet" onclick="switchTab('vet')">🩺 البيطري والطلبيات</button>
+    <button class="tab-btn" data-tab="code" onclick="switchTab('code')">💻 الكود والنسخ</button>
+  </nav>
+
+  <!-- 1. DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="lbl">🥚 بيض اليوم</div><div class="val" id="kpiEggsToday">0</div><div class="sub" id="kpiEggsSub">سجل جمع اليوم</div></div>
+      <div class="kpi gold"><div class="lbl">🔥 الفقاسات النشطة</div><div class="val" id="kpiIncActive">0</div><div class="sub" id="kpiIncEggs">0 بيضة قيد الحضانة</div></div>
+      <div class="kpi ok"><div class="lbl">📈 صافي الربح التشغيلي</div><div class="val" id="kpiNetOpex">0 د.م</div><div class="sub">المداخيل − التكاليف التشغيلية</div></div>
+      <div class="kpi brown"><div class="lbl">📱 حالة المزامنة</div><div class="val" id="kpiSyncMode">أوفلاين جاهز</div><div class="sub" id="kpiFarmId">ID: --</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>⚡ تسجيل سريع لجمع البيض اليوم</span><span class="badge b-green" id="todayBadge">اليوم</span></div>
+        <div class="form-row">
+          <div><label>القاطع / الحظيرة</label><select id="quickEggCoop"></select></div>
+          <div><label>عدد البيض</label><input type="number" id="quickEggCount" min="0" value="12"></div>
+        </div>
+        <button class="btn" style="width:100%;" onclick="logQuickEggs()">💾 حفظ جمع البيض (مع منع التكرار)</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">يُستخدم معرف مركب لكل حظيرة ولكل يوم لمنع تسجيل نفس الجمع مرتين من جهازين.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>☀️ إضاءة اليوم — فاس / مولاي يعقوب</span><button class="btn btn-sm btn-outline" onclick="switchTab('lighting')">التفاصيل</button></div>
+        <div id="dashLightBox" style="font-size:13px;"></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🔔 التنبيهات الميدانية العاجلة</span></div>
+        <div id="dashAlerts"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🎯 استرداد رأس المال الأولي (CAPEX ROI)</span><span class="badge b-gold" id="roiPctBadge">0%</span></div>
+        <div class="progress"><div class="progress-bar" id="roiBar" style="width:0%"></div></div>
+        <div id="roiSummary" style="font-size:13px;color:var(--muted);margin-top:6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INCUBATORS -->
+  <section id="view-incubators" class="view">
+    <div class="card">
+      <div class="card-title"><span>➕ إضافة فقاسة جديدة (تعدد الفقاسات)</span></div>
+      <div class="form-row">
+        <div><label>اسم الفقاسة</label><input id="incName" placeholder="مثلاً: فقاسة 240 - دفعة دجنبر"></div>
+        <div><label>السعة (بيضة)</label><input type="number" id="incCap" value="240"></div>
+        <div><label>عدد البيض المدخل</label><input type="number" id="incEggs" value="200"></div>
+        <div><label>الوظيفة</label>
+          <select id="incRole">
+            <option value="شاملة (حضانة + تفقيس)">شاملة (حضانة + تفقيس)</option>
+            <option value="حاضنة فقط (Setter)">حاضنة فقط (Setter)</option>
+            <option value="مفقس فقط (Hatcher)">مفقس فقط (Hatcher)</option>
+          </select>
+        </div>
+        <div><label>السلالة / المصدر</label><input id="incBreed" placeholder="أسترالورب / ساسكس / خليط"></div>
+        <div><label>اليوم الحالي (0-21)</label><input type="number" id="incDay" min="0" max="21" value="1"></div>
+      </div>
+      <button class="btn" onclick="addIncubator()">🐣 إضافة الفقاسة للنظام</button>
+    </div>
+    <div id="incubatorsList" class="grid g2"></div>
+  </section>
+
+  <!-- 3. LIGHTING SIMULATOR -->
+  <section id="view-lighting" class="view">
+    <div class="card">
+      <div class="card-title"><span>☀️ محاكي الإضاءة الفلكي الذكي (فاس / مولاي يعقوب)</span><span class="badge b-ok">حساب فلكي بدون إنترنت</span></div>
+      <div class="form-row">
+        <div><label>التاريخ</label><input type="date" id="lightDate" onchange="renderLighting()"></div>
+        <div><label>هدف ساعات الإضاءة (ساعة)</label><input type="number" id="lightTarget" min="12" max="16" step="0.5" value="14" onchange="saveLightTarget()"></div>
+      </div>
+      <div class="grid g3" id="lightStats" style="margin-top:10px;"></div>
+      <div id="lightAdvice" class="alert-item alert-ok" style="margin-top:10px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>📅 المنحنى السنوي للإضاءة (يناير — دجنبر)</span><span style="font-size:11px;color:var(--muted);">🟡 نهار طبيعي &nbsp;|&nbsp; 🔵 إضاءة اصطناعية صباحية</span></div>
+      <div class="chart-bars" id="solarYearChart"></div>
+    </div>
+  </section>
+
+  <!-- 4. FLOCK, BROODER & NATURAL FEED -->
+  <section id="view-flock" class="view">
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🐓 إدارة القواطع والوراثة</span></div>
+        <div class="form-row">
+          <div><label>اسم القاطع</label><input id="coopName" placeholder="قاطع الأسترالورب النقي"></div>
+          <div><label>العدد</label><input type="number" id="coopCount" value="30"></div>
+          <div><label>الأصل / السلالة</label><input id="coopBreed" placeholder="أسترالورب نقي"></div>
+          <div><label>تاريخ الفقس</label><input type="date" id="coopHatch" value="2026-05-23"></div>
+        </div>
+        <button class="btn btn-sm" onclick="addCoop()">➕ إضافة قاطع</button>
+        <div id="coopsList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🧬 فاحص منع زواج الأقارب (Inbreeding)</span></div>
+        <div class="form-row">
+          <div><label>قاطع الديك</label><select id="inbMale"></select></div>
+          <div><label>قاطع الإناث</label><select id="inbFemale"></select></div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="checkInbreeding()">🔍 فحص التوافق الوراثي</button>
+        <div id="inbResult" style="margin-top:10px;"></div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <div class="card-title"><span>🌡️ منحنى حرارة الحضانة (45 يوماً)</span></div>
+        <div class="form-row">
+          <div><label>عمر الكتاكيت (بالأيام)</label><input type="number" id="broodAge" min="1" max="45" value="7" oninput="calcBrooder()"></div>
+        </div>
+        <div id="broodInfo" class="alert-item alert-ok"></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🌱 متتبع الشعير المستنبت (دورة 7 أيام)</span><button class="btn btn-sm" onclick="advanceSprout()">⏭️ يوم جديد</button></div>
+        <div id="sproutGrid" class="grid g4"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🌿 البرنامج العشبي الوقائي (بدون علف صناعي)</span></div>
+        <div class="form-row">
+          <div><label>العشبة</label>
+            <select id="herbSelect">
+              <option value="الثوم والليمون">الثوم والليمون (مضاد حيوي طبيعي)</option>
+              <option value="الزعتر">الزعتر (تنفسي ومناعة)</option>
+              <option value="الكركم">الكركم (مضاد التهاب ونشاط)</option>
+              <option value="الحلبة">الحلبة (تحفيز البيض والوزن)</option>
+              <option value="الشيح">الشيح (طارد ديدان — مرة بالشهر فقط!)</option>
+            </select>
+          </div>
+          <div><label>تاريخ الجرعة</label><input type="date" id="herbDate"></div>
+        </div>
+        <button class="btn btn-sm" onclick="logHerb()">💾 تسجيل جرعة وقائية</button>
+        <div id="herbWarning" style="margin-top:8px;"></div>
+        <div id="herbLogList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SMART ACCOUNTANT -->
+  <section id="view-finance" class="view">
+    <div class="grid g3" style="margin-bottom:12px;">
+      <div class="kpi brown"><div class="lbl">🏗️ رأس المال الأولي (CAPEX)</div><div class="val" id="finCapex">0 د.م</div><div class="sub">فقاسات، حظائر، أمهات، تجهيز</div></div>
+      <div class="kpi"><div class="lbl">⚙️ التكاليف التشغيلية (OPEX)</div><div class="val" id="finOpex">0 د.م</div><div class="sub">حبوب، أعشاب، كهرباء، توصيل</div></div>
+      <div class="kpi ok"><div class="lbl">💵 إجمالي المداخيل</div><div class="val" id="finIncome">0 د.م</div><div class="sub" id="finProfitSub">الصافي التشغيلي: 0 د.م</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>➕ تسجيل عملية مالية (فرز تلقائي CAPEX / OPEX)</span></div>
+      <div class="form-row">
+        <div><label>التصنيف</label>
+          <select id="txType">
+            <option value="OPEX">مصروف تشغيلي (OPEX)</option>
+            <option value="CAPEX">رأس مال / استثمار (CAPEX)</option>
+            <option value="INCOME">مدخول مبيعات (بيض/فرارج)</option>
+          </select>
+        </div>
+        <div><label>البيان</label><input id="txDesc" placeholder="مثلاً: قنطار قمح وشعير / بيع 10 بلاطو بيض"></div>
+        <div><label>المبلغ (درهم)</label><input type="number" id="txAmount" min="0" step="1" placeholder="250"></div>
+        <div><label>التاريخ</label><input type="date" id="txDate"></div>
+      </div>
+      <button class="btn" onclick="addTransaction()">💾 تسجيل العملية</button>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>📋 سجل العمليات المالية</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المبلغ</th><th></th></tr></thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔮 محاكي التوسع «ماذا لو؟»</span></div>
+        <div class="form-row">
+          <div><label>عدد الدجاج الإضافي</label><input type="number" id="simBirds" value="100" oninput="runWhatIf()"></div>
+          <div><label>نسبة التبييض (%)</label><input type="number" id="simRate" value="70" oninput="runWhatIf()"></div>
+          <div><label>سعر البيضة (د.م)</label><input type="number" id="simPrice" value="2" step="0.1" oninput="runWhatIf()"></div>
+          <div><label>تكلفة العلف اليومي/دجاجة (د.م)</label><input type="number" id="simFeed" value="0.45" step="0.05" oninput="runWhatIf()"></div>
+        </div>
+        <div id="whatIfResult" style="font-size:13px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VET, ORDERS & QR TRUST CARD -->
+  <section id="view-vet" class="view">
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🩺 البيطري الذكي (تشخيص أولي ووقاية طبيعية)</span></div>
+        <div class="chat-box" id="vetChat">
+          <div class="msg bot">مرحباً بك في عيادة <b>ضيعة البقالي</b> الذكية. صف الأعراض (خمول، إسهال، عطس، ضعف قشرة، نقص بيض...) أو أرفق صورة للحصول على توجيه فوري.</div>
+        </div>
+        <div class="form-row">
+          <div><input id="vetInput" placeholder="مثلاً: لاحظت عطساً خفيفاً لدى بعض العتائق..."></div>
+          <div><input type="file" id="vetImg" accept="image/*"></div>
+        </div>
+        <button class="btn btn-sm" style="width:100%;" onclick="askVet()">🔬 تحليل وتشخيص</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🚚 طلبيات الزبناء (فاس) ورسائل واتساب</span></div>
+        <div class="form-row">
+          <div><label>اسم الزبون</label><input id="ordName" placeholder="الاسم"></div>
+          <div><label>الهاتف (واتساب)</label><input id="ordPhone" placeholder="2126XXXXXXXX"></div>
+          <div><label>الحي (فاس)</label><input id="ordArea" placeholder="طريق إيموزار / النرجس / بنسودة"></div>
+          <div><label>الطلبية</label><input id="ordItem" placeholder="2 بلاطو بيض بلدي"></div>
+        </div>
+        <button class="btn btn-sm" onclick="addOrder()">➕ إضافة طلبية</button>
+        <div id="ordersList" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏷️ بطاقة الثقة القابلة للطباعة لعلب البيض (QR Trust Card)</span><button class="btn btn-sm btn-gold" onclick="window.print()">🖨️ طباعة</button></div>
+      <div class="qr-card">
+        <img class="qr-logo" src="logo.png" alt="El Bakkali Farm" onerror="this.style.display='none'">
+        <h3 style="color:var(--green);margin-bottom:4px;">ضيعة البقالي — El Bakkali Farm</h3>
+        <p style="font-size:12px;color:var(--brown);font-weight:700;">بيض بلدي حر 100% — تغذية طبيعية بالحبوب والأعشاب بدون علف صناعي</p>
+        <div id="qrBox" style="margin:10px auto;width:128px;height:128px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--gold);border-radius:10px;background:#fff;"></div>
+        <div style="font-size:12px;color:var(--muted);">تاريخ الجمع: <b id="qrDate">--</b> • فاس / مولاي يعقوب</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CODE STUDIO & BACKUP -->
+  <section id="view-code" class="view">
+    <div class="card">
+      <div class="card-title"><span>💾 النسخ الاحتياطي ونقل بيانات الضيعة (JSON)</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" onclick="exportBackup()">⬇️ تصدير كل البيانات (JSON)</button>
+        <label class="btn btn-outline" style="margin:0;cursor:pointer;">⬆️ استيراد بيانات (JSON)<input type="file" accept=".json" style="display:none;" onchange="importBackup(event)"></label>
+        <button class="btn btn-danger" onclick="resetDemoData()">🔄 إعادة ضبط البيانات الافتراضية</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>💻 محرر الكود المصدري للتطبيق</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" onclick="loadSourceIntoEditor()">🔄 تحميل الكود</button>
+          <button class="btn btn-sm btn-gold" onclick="copySourceCode()">📋 نسخ الكود</button>
+          <button class="btn btn-sm" onclick="downloadHtmlFile()">⬇️ تحميل index.html</button>
+        </div>
+      </div>
+      <textarea id="codeEditor" class="code-area" spellcheck="false" placeholder="اضغط «تحميل الكود» لعرض الكود المصدري الكامل..."></textarea>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Mobile Navigation -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span>الرئيسية</button>
+  <button class="bnav-btn" data-tab="incubators" onclick="switchTab('incubators')"><span class="ico">🥚</span>الفقاسات</button>
+  <button class="bnav-btn" data-tab="lighting" onclick="switchTab('lighting')"><span class="ico">☀️</span>الإضاءة</button>
+  <button class="bnav-btn" data-tab="flock" onclick="switchTab('flock')"><span class="ico">🐓</span>القطيع</button>
+  <button class="bnav-btn" data-tab="finance" onclick="switchTab('finance')"><span class="ico">💰</span>المحاسب</button>
+  <button class="bnav-btn" data-tab="vet" onclick="switchTab('vet')"><span class="ico">🩺</span>البيطري</button>
+</nav>
+
+<!-- Sync & Anti-Duplication Modal -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="logo.png" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);" onerror="this.style.display='none'">
+        <div><h3 style="color:var(--green);font-size:15px;">المزامنة السحابية ومنع التكرار</h3><small style="color:var(--muted);">مزامنة فورية بين الهاتف والتابلت والحاسوب</small></div>
+      </div>
+      <button class="close-btn" onclick="closeSyncModal()">×</button>
+    </div>
+
+    <div class="card" style="background:var(--cream);box-shadow:none;">
+      <label>رمز ربط الضيعة (Farm Sync ID) — نفس الرمز في كل أجهزتك</label>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="syncFarmIdInput" placeholder="ELBAKKALI-FES-01">
+        <button class="btn btn-sm" onclick="saveSyncSettings()">حفظ</button>
+      </div>
+      <label>رابط قاعدة بيانات Firebase Realtime DB (اختياري للمزامنة عبر 4G/Wi-Fi)</label>
+      <input id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" style="direction:ltr;margin-bottom:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="syncNow(true)">🔄 مزامنة فورية الآن</button>
+        <button class="btn btn-sm btn-gold" onclick="scanDuplicates()">🧹 فحص وتنظيف التكرارات</button>
+      </div>
+      <p id="syncStatusDetail" style="font-size:12px;color:var(--muted);margin-top:8px;"></p>
+    </div>
+
+    <div style="font-size:12px;color:var(--muted);">
+      <b>سجل نشاط المزامنة:</b>
+      <div id="syncLogsBox" style="margin-top:6px;max-height:130px;overflow-y:auto;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'el_bakkali_farm_state_v2';
+const SYNC_CFG_KEY = 'el_bakkali_sync_cfg_v2';
+const DEVICE_ID = localStorage.getItem('el_bakkali_dev_id') || ('DEV-' + Math.random().toString(36).slice(2,7).toUpperCase());
+localStorage.setItem('el_bakkali_dev_id', DEVICE_ID);
+
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+function defaultState(){
+  const t = todayStr();
+  return {
+    updatedAt: Date.now(),
+    lightTarget: 14,
+    coops: [
+      {id:'c1', name:'قاطع الخليط البياض', breed:'خليط بلدي محسن', count:45, hatchDate:'2026-05-23'},
+      {id:'c2', name:'قاطع الأسترالورب النقي', breed:'أسترالورب نقي', count:18, hatchDate:'2026-05-23'},
+      {id:'c3', name:'قاطع الساسكس النقي', breed:'ساسكس نقي', count:15, hatchDate:'2026-06-05'}
+    ],
+    eggsLog: [
+      {id:`eggs_${t}_c1`, date:t, coopId:'c1', count:22},
+      {id:`eggs_${t}_c2`, date:t, coopId:'c2', count:9}
+    ],
+    incubators: [
+      {id:'inc1', name:'فقاسة 240 بيضة — الرئيسية', cap:240, eggs:210, role:'شاملة (حضانة + تفقيس)', breed:'أسترالورب + خليط', day:8, fertile:188},
+      {id:'inc2', name:'فقاسة 500 بيضة — التوسع', cap:500, eggs:0, role:'حاضنة فقط (Setter)', breed:'جاهزة للتعقيم', day:0, fertile:0}
+    ],
+    transactions: [
+      {id:'tx1', fp:'CAPEX|فقاسة 240 بيضة|3800|2026-11-10', type:'CAPEX', desc:'شراء فقاسة 240 بيضة وتجهيزها', amount:3800, date:'2026-11-10'},
+      {id:'tx2', fp:'OPEX|قمح وشعير وصويا|620|2026-12-01', type:'OPEX', desc:'حبوب طبيعية (قمح + شعير + صويا)', amount:620, date:'2026-12-01'},
+      {id:'tx3', fp:'INCOME|مبيعات بيض بلدي فاس|1150|2026-12-06', type:'INCOME', desc:'مبيعات بيض بلدي حر — فاس', amount:1150, date:'2026-12-06'}
+    ],
+    sproutTrays: [1,2,3,4,5,6,7],
+    herbsLog: [
+      {id:'h1', herb:'الزعتر', date:t}
+    ],
+    orders: [
+      {id:'o1', name:'أمين بناني', phone:'212600000000', area:'طريق إيموزار - فاس', item:'2 بلاطو بيض بلدي حر', status:'قيد التجهيز'}
+    ],
+    syncLogs: []
+  };
+}
+
+let state = loadState();
+let syncCfg = JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{"farmId":"ELBAKKALI-FES-01","firebaseUrl":"https://el-bakkali-farm-default-rtdb.europe-west1.firebasedatabase.app"}');
+if(!syncCfg.firebaseUrl){ syncCfg.firebaseUrl = "https://el-bakkali-farm-default-rtdb.europe-west1.firebasedatabase.app"; localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); }
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('el_bakkali_sync_channel') : null;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  }catch(e){ return defaultState(); }
+}
+
+function saveState(reason='تحديث البيانات'){
+  state.updatedAt = Date.now();
+  state.syncLogs = (state.syncLogs || []).slice(0, 12);
+  state.syncLogs.unshift({time:new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'}), dev:DEVICE_ID, msg:reason});
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if(bc) bc.postMessage({type:'STATE_SYNC', farmId:syncCfg.farmId, payload:state});
+  if(navigator.onLine && syncCfg.firebaseUrl) pushToFirebase();
+  renderAll();
+}
+
+if(bc){
+  bc.onmessage = (ev)=>{
+    if(ev.data && ev.data.type==='STATE_SYNC' && ev.data.farmId===syncCfg.farmId){
+      mergeRemoteState(ev.data.payload);
+      toast('🔄 تم استلام تحديث فوري من نافذة أخرى');
+    }
+  };
+}
+
+function mergeRemoteState(remote){
+  if(!remote || typeof remote !== 'object') return;
+  if((remote.updatedAt || 0) > (state.updatedAt || 0)){
+    state = Object.assign(defaultState(), remote);
+    deduplicateState(false);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderAll();
+  }
+}
+
+async function pushToFirebase(){
+  if(!syncCfg.firebaseUrl) return;
+  const base = syncCfg.firebaseUrl.replace(/\/+$/,'');
+  try{
+    await fetch(`${base}/farms/${encodeURIComponent(syncCfg.farmId)}.json`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(state)
+    });
+    updateSyncBadge(true, 'متزامن سحابياً');
+  }catch(e){
+    updateSyncBadge(false, 'محفوظ محلياً');
+  }
+}
+
+async function pullFromFirebase(manual=false){
+  if(!syncCfg.firebaseUrl){
+    if(manual) toast('✅ محفوظ محلياً — أضف رابط Firebase للمزامنة عبر الإنترنت');
+    return;
+  }
+  const base = syncCfg.firebaseUrl.replace(/\/+$/,'');
+  try{
+    const res = await fetch(`${base}/farms/${encodeURIComponent(syncCfg.farmId)}.json`);
+    if(res.ok){
+      const data = await res.json();
+      if(data) mergeRemoteState(data);
+      else await pushToFirebase();
+      updateSyncBadge(true, 'متزامن سحابياً');
+      if(manual) toast('✅ تمت المزامنة السحابية بنجاح');
+    }
+  }catch(e){
+    updateSyncBadge(false, 'وضع أوفلاين');
+    if(manual) toast('⚠️ تعذر الاتصال بالسحابة — البيانات محفوظة محلياً');
+  }
+}
+
+function updateSyncBadge(ok, txt){
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  dot.className = 'sync-dot' + (ok ? '' : ' offline');
+  lbl.textContent = txt;
+}
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+/* Navigation */
+function switchTab(tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target = document.getElementById('view-' + tab);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* Astronomical Solar Calculation for Fes (34.0331 N, -5.0003 W) */
+function calcSolarFes(dateStr){
+  const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+  const start = new Date(d.getFullYear(), 0, 0);
+  const doy = Math.floor((d - start) / 86400000);
+  const lat = 34.0331 * Math.PI / 180;
+  const decl = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365);
+  const cosH = Math.max(-1, Math.min(1, -Math.tan(lat) * Math.tan(decl)));
+  const dayHours = (2 * Math.acos(cosH) * 180 / Math.PI) / 15;
+  // Solar noon in Fes (UTC+1 standard Morocco) ~ 13:20 + equation of time
+  const B = 2 * Math.PI * (doy - 81) / 364;
+  const eotMin = 9.87 * Math.sin(2*B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const solarNoon = 12 + 1 + (5.0003 / 15) - (eotMin / 60);
+  const sunrise = solarNoon - dayHours / 2;
+  const sunset = solarNoon + dayHours / 2;
+  return {sunrise, sunset, dayHours};
+}
+
+function fmtHour(h){
+  let hh = Math.floor((h + 24) % 24);
+  let mm = Math.round((h - Math.floor(h)) * 60);
+  if(mm === 60){ hh = (hh + 1) % 24; mm = 0; }
+  return String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+}
+
+/* Quick Eggs */
+function logQuickEggs(){
+  const coopId = document.getElementById('quickEggCoop').value;
+  const count = parseInt(document.getElementById('quickEggCount').value, 10) || 0;
+  const t = todayStr();
+  const key = `eggs_${t}_${coopId}`;
+  const idx = state.eggsLog.findIndex(e => e.id === key);
+  if(idx >= 0) state.eggsLog[idx].count = count;
+  else state.eggsLog.push({id:key, date:t, coopId, count});
+  saveState(`تسجيل ${count} بيضة (${t})`);
+  toast(`🥚 تم تسجيل ${count} بيضة بنجاح بدون تكرار`);
+}
+
+/* Incubators */
+function addIncubator(){
+  const name = document.getElementById('incName').value.trim();
+  if(!name) return toast('⚠️ أدخل اسم الفقاسة أولاً');
+  const cap = parseInt(document.getElementById('incCap').value,10) || 240;
+  const eggs = parseInt(document.getElementById('incEggs').value,10) || 0;
+  const role = document.getElementById('incRole').value;
+  const breed = document.getElementById('incBreed').value.trim() || 'خليط بلدي';
+  const day = Math.max(0, Math.min(21, parseInt(document.getElementById('incDay').value,10) || 0));
+  state.incubators.push({id:'inc_'+Date.now(), name, cap, eggs, role, breed, day, fertile:eggs});
+  document.getElementById('incName').value = '';
+  saveState(`إضافة فقاسة: ${name}`);
+  toast('🐣 تمت إضافة الفقاسة بنجاح');
+}
+function stepIncDay(id, delta){
+  const inc = state.incubators.find(x=>x.id===id);
+  if(!inc) return;
+  inc.day = Math.max(0, Math.min(21, (inc.day||0) + delta));
+  saveState(`تحديث يوم ${inc.name} إلى اليوم ${inc.day}`);
+}
+function deleteInc(id){
+  state.incubators = state.incubators.filter(x=>x.id!==id);
+  saveState('حذف فقاسة');
+}
+
+/* Flock & Genetics */
+function addCoop(){
+  const name = document.getElementById('coopName').value.trim();
+  if(!name) return toast('⚠️ أدخل اسم القاطع');
+  const count = parseInt(document.getElementById('coopCount').value,10) || 10;
+  const breed = document.getElementById('coopBreed').value.trim() || 'خليط';
+  const hatchDate = document.getElementById('coopHatch').value || '2026-05-23';
+  state.coops.push({id:'c_'+Date.now(), name, count, breed, hatchDate});
+  document.getElementById('coopName').value = '';
+  saveState(`إضافة قاطع: ${name}`);
+  toast('🐓 تم حفظ القاطع');
+}
+function checkInbreeding(){
+  const m = state.coops.find(c=>c.id===document.getElementById('inbMale').value);
+  const f = state.coops.find(c=>c.id===document.getElementById('inbFemale').value);
+  const box = document.getElementById('inbResult');
+  if(!m || !f) return;
+  if(m.id === f.id || (m.breed === f.breed && m.hatchDate === f.hatchDate)){
+    box.innerHTML = `<div class="alert-item alert-danger">⚠️ خطر زواج أقارب! (${m.name} و ${f.name}) من نفس الدفعة/الأصل. يُنصح بتجديد الديك من دم خارجي.</div>`;
+  }else{
+    box.innerHTML = `<div class="alert-item alert-ok">✅ تزاوج آمن وراثياً: ${m.breed} × ${f.breed} (لا يوجد تطابق في نفس الدفعة).</div>`;
+  }
+}
+function calcBrooder(){
+  const age = Math.max(1, Math.min(45, parseInt(document.getElementById('broodAge').value,10) || 1));
+  const week = Math.ceil(age / 7);
+  const temp = Math.max(20, 34 - (week - 1) * 3);
+  const note = age >= 35 ? 'جاهز للانتقال التدريجي للمسرح نهاراً.' : (age <= 7 ? 'أسبوع حساس: ماء دافئ + ثوم/عسل خفيف + تدفئة ثابتة.' : 'اخفض الحرارة تدريجياً ووسّع مساحة الطابق.');
+  document.getElementById('broodInfo').innerHTML = `<span>الأسبوع <b>${week}</b> (اليوم ${age}): الحرارة المطلوبة <b>${temp}°م</b> — ${note}</span>`;
+}
+function advanceSprout(){
+  state.sproutTrays = state.sproutTrays.map(d => d >= 7 ? 1 : d + 1);
+  saveState('تحديث صواني الشعير المستنبت');
+  toast('🌱 تم الانتقال ليوم جديد في صواني الشعير');
+}
+function logHerb(){
+  const herb = document.getElementById('herbSelect').value;
+  const date = document.getElementById('herbDate').value || todayStr();
+  const warnBox = document.getElementById('herbWarning');
+  warnBox.innerHTML = '';
+  if(herb === 'الشيح'){
+    const recent = state.herbsLog.find(h => h.herb === 'الشيح' && Math.abs((new Date(date)-new Date(h.date))/86400000) < 28);
+    if(recent){
+      warnBox.innerHTML = `<div class="alert-item alert-danger">⛔ تحذير: تم إعطاء <b>الشيح</b> بتاريخ ${recent.date}. ممنوع تكرار الشيح قبل مرور 30 يوماً!</div>`;
+      return;
+    }
+  }
+  state.herbsLog.unshift({id:'h_'+Date.now(), herb, date});
+  saveState(`جرعة وقائية: ${herb}`);
+  toast(`🌿 تم تسجيل جرعة ${herb}`);
+}
+
+/* Finance */
+function addTransaction(){
+  const type = document.getElementById('txType').value;
+  const desc = document.getElementById('txDesc').value.trim();
+  const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+  const date = document.getElementById('txDate').value || todayStr();
+  if(!desc || amount <= 0) return toast('⚠️ أدخل البيان والمبلغ الصحيح');
+  const fp = `${type}|${desc}|${amount}|${date}`;
+  if(state.transactions.some(t => t.fp === fp)){
+    return toast('🛡️ تم منع التكرار: هذه العملية مسجلة مسبقاً!');
+  }
+  state.transactions.unshift({id:'tx_'+Date.now(), fp, type, desc, amount, date});
+  document.getElementById('txDesc').value = '';
+  document.getElementById('txAmount').value = '';
+  saveState(`عملية مالية (${type}): ${amount} د.م`);
+  toast('💰 تم تسجيل العملية بنجاح');
+}
+function deleteTx(id){
+  state.transactions = state.transactions.filter(t=>t.id!==id);
+  saveState('حذف عملية مالية');
+}
+function runWhatIf(){
+  const birds = parseInt(document.getElementById('simBirds').value,10) || 0;
+  const rate = (parseFloat(document.getElementById('simRate').value) || 0) / 100;
+  const price = parseFloat(document.getElementById('simPrice').value) || 0;
+  const feed = parseFloat(document.getElementById('simFeed').value) || 0;
+  const dailyEggs = Math.round(birds * rate);
+  const monthlyRev = dailyEggs * 30 * price;
+  const monthlyFeed = birds * feed * 30;
+  const monthlyNet = monthlyRev - monthlyFeed;
+  const spaceM2 = Math.ceil(birds / 4);
+  document.getElementById('whatIfResult').innerHTML = `
+    <div class="alert-item alert-ok"><span>إنتاج شهري متوقع: <b>${(dailyEggs*30).toLocaleString()} بيضة</b> (${dailyEggs}/يوم)</span></div>
+    <div class="alert-item alert-warn"><span>تكلفة العلف الشهرية: <b>${monthlyFeed.toFixed(0)} د.م</b> • المساحة المطلوبة: <b>${spaceM2} م²</b></span></div>
+    <div class="alert-item ${monthlyNet>=0?'alert-ok':'alert-danger'}"><span>صافي الربح الشهري المتوقع: <b>${monthlyNet.toFixed(0)} د.م</b></span></div>
+  `;
+}
+
+/* Vet & Orders */
+function askVet(){
+  const inp = document.getElementById('vetInput');
+  const q = inp.value.trim();
+  const imgFile = document.getElementById('vetImg').files[0];
+  if(!q && !imgFile) return;
+  const chat = document.getElementById('vetChat');
+  let userHtml = `<div class="msg user">${q || 'صورة للفحص البيطري'}`;
+  if(imgFile) userHtml += `<br><small>📷 مرفق: ${imgFile.name}</small>`;
+  userHtml += `</div>`;
+  chat.innerHTML += userHtml;
+
+  let ans = 'ينصح بعزل الطائر المصاب فوراً في مكان دافئ، وتقديم ماء نظيف بالثوم والليمون أو الزعتر، ومراقبة الفضلات والشهية لمدة 24 ساعة. في حال استمرار الأعراض استشر طبيباً بيطرياً مختصاً.';
+  if(/عطس|خشخشة|تنفس|برد/.test(q)) ans = '🌬️ <b>اشتباه إصابة تنفسية:</b> راجع التهوية بدون تيارات هوائية باردة، قدّم مغلي <b>الزعتر + الثوم والليمون</b> في الماء لـ 3 أيام، وتجنب الرطوبة في الفرشة.';
+  else if(/إسهال|دم|بني|كوكسيديا/.test(q)) ans = '⚠️ <b>اشتباه كوكسيديا أو ديدان:</b> اعزل الحالات المصابة فوراً، جفف الفرشة بالكامل، قدّم منقوع <b>الزعتر والشيح</b> (إن لم يُعطَ هذا الشهر) أو خل التفاح الطبيعي، وفي حال وجود دم صريح تدخّل فوراً بمضاد كوكسيديا بيطري.';
+  else if(/قشرة|رقيق|كالسيوم|كسر/.test(q)) ans = '🥚 <b>نقص كالسيوم أو فيتامين D3:</b> وفّر <b>صدف البحر المطحون / قشور البيض المحمصة</b> بشكل حر ومنفصل، وتأكد من تعرض القطيع للشمس المباشرة في المسرح.';
+  else if(/بيض|توقف|قلة|قلش/.test(q)) ans = '☀️ <b>تراجع وضع البيض:</b> راجع <b>محاكي الإضاءة</b> للتأكد من عدم النزول تحت 14 ساعة، وارفَع البروتين الطبيعي (الشعير المستنبت + الصويا المطحونة + الحلبة).';
+
+  chat.innerHTML += `<div class="msg bot">${ans}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  inp.value = '';
+  document.getElementById('vetImg').value = '';
+}
+function addOrder(){
+  const name = document.getElementById('ordName').value.trim();
+  const phone = document.getElementById('ordPhone').value.replace(/\D/g,'');
+  const area = document.getElementById('ordArea').value.trim();
+  const item = document.getElementById('ordItem').value.trim();
+  if(!name || !item) return toast('⚠️ أدخل اسم الزبون والطلبية');
+  state.orders.unshift({id:'o_'+Date.now(), name, phone, area, item, status:'قيد التجهيز'});
+  ['ordName','ordPhone','ordArea','ordItem'].forEach(id=>document.getElementById(id).value='');
+  saveState(`طلبية جديدة: ${name}`);
+  toast('🚚 تمت إضافة الطلبية');
+}
+function deleteOrder(id){
+  state.orders = state.orders.filter(o=>o.id!==id);
+  saveState('حذف طلبية');
+}
+
+/* Sync Modal & Anti-Duplication */
+function openSyncModal(){
+  document.getElementById('syncFarmIdInput').value = syncCfg.farmId || 'ELBAKKALI-FES-01';
+  document.getElementById('firebaseUrlInput').value = syncCfg.firebaseUrl || '';
+  document.getElementById('syncStatusDetail').textContent = `معرف هذا الجهاز: ${DEVICE_ID} • آخر تحديث: ${new Date(state.updatedAt).toLocaleTimeString('ar-MA')}`;
+  document.getElementById('syncLogsBox').innerHTML = (state.syncLogs||[]).map(l=>`<div>• <b>${l.time}</b> [${l.dev}]: ${l.msg}</div>`).join('') || 'لا توجد أحداث بعد.';
+  document.getElementById('syncModal').classList.add('open');
+}
+function closeSyncModal(){ document.getElementById('syncModal').classList.remove('open'); }
+function saveSyncSettings(){
+  syncCfg.farmId = document.getElementById('syncFarmIdInput').value.trim() || 'ELBAKKALI-FES-01';
+  syncCfg.firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
+  localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+  toast('✅ تم حفظ إعدادات المزامنة');
+  pullFromFirebase(true);
+  renderAll();
+}
+function syncNow(manual){ pullFromFirebase(manual); }
+function deduplicateState(notify=true){
+  let removed = 0;
+  const seenEggs = new Map();
+  state.eggsLog.forEach(e=>{ if(seenEggs.has(e.id)) removed++; seenEggs.set(e.id, e); });
+  state.eggsLog = Array.from(seenEggs.values());
+
+  const seenTx = new Set();
+  const cleanTx = [];
+  state.transactions.forEach(t=>{
+    const key = t.fp || `${t.type}|${t.desc}|${t.amount}|${t.date}`;
+    if(seenTx.has(key)) removed++;
+    else { seenTx.add(key); cleanTx.push(t); }
+  });
+  state.transactions = cleanTx;
+  if(notify){
+    saveState(`تنظيف التكرارات (${removed})`);
+    toast(removed ? `🧹 تم تنظيف ${removed} سجل مكرر` : '✅ لا توجد أي بيانات مكررة!');
+  }
+}
+function scanDuplicates(){ deduplicateState(true); }
+
+/* Backup & Code Studio */
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `el_bakkali_backup_${todayStr()}.json`;
+  a.click();
+}
+function importBackup(ev){
+  const f = ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      state = Object.assign(defaultState(), JSON.parse(r.result));
+      deduplicateState(false);
+      saveState('استيراد نسخة احتياطية JSON');
+      toast('✅ تم استيراد بيانات الضيعة بنجاح');
+    }catch(e){ toast('⚠️ ملف غير صالح'); }
+  };
+  r.readAsText(f);
+}
+function resetDemoData(){
+  if(!confirm('هل تريد إعادة ضبط البيانات الافتراضية؟')) return;
+  state = defaultState();
+  saveState('إعادة ضبط البيانات');
+  toast('🔄 تم استعادة البيانات الافتراضية');
+}
+function loadSourceIntoEditor(){
+  document.getElementById('codeEditor').value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  toast('💻 تم تحميل الكود المصدري الكامل');
+}
+function copySourceCode(){
+  const ed = document.getElementById('codeEditor');
+  if(!ed.value) loadSourceIntoEditor();
+  navigator.clipboard.writeText(ed.value).then(()=>toast('📋 تم نسخ الكود الكامل'));
+}
+function downloadHtmlFile(){
+  const ed = document.getElementById('codeEditor');
+  const src = ed.value || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+  const blob = new Blob([src], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+/* Render Functions */
+function saveLightTarget(){
+  state.lightTarget = parseFloat(document.getElementById('lightTarget').value) || 14;
+  saveState(`ضبط هدف الإضاءة: ${state.lightTarget} ساعة`);
+}
+
+function renderLighting(){
+  const dStr = document.getElementById('lightDate').value || todayStr();
+  const target = state.lightTarget || 14;
+  document.getElementById('lightTarget').value = target;
+  const s = calcSolarFes(dStr);
+  const extra = Math.max(0, target - s.dayHours);
+  const onTime = s.sunrise - extra;
+  const offTime = s.sunrise + 0.25;
+
+  document.getElementById('lightStats').innerHTML = `
+    <div class="kpi gold"><div class="lbl">🌅 الشروق / الغروب (فاس)</div><div class="val">${fmtHour(s.sunrise)} / ${fmtHour(s.sunset)}</div><div class="sub">النهار الطبيعي: ${s.dayHours.toFixed(1)} ساعة</div></div>
+    <div class="kpi"><div class="lbl">💡 الإضاءة الاصطناعية المطلوبة</div><div class="val">${extra.toFixed(1)} ساعة</div><div class="sub">الهدف: ${target} ساعة يومياً</div></div>
+    <div class="kpi ok"><div class="lbl">⏱️ ضبط المؤقت الصباحي (Timer)</div><div class="val">${extra>0 ? fmtHour(onTime)+' → '+fmtHour(offTime) : 'مطفأ'}</div><div class="sub">يضاف قبل الشروق فقط</div></div>
+  `;
+  document.getElementById('lightAdvice').innerHTML = extra > 0
+    ? `<span>✅ اضبط المؤقت الكهربائي على التشغيل الساعة <b>${fmtHour(onTime)}</b> صباحاً والإطفاء الساعة <b>${fmtHour(offTime)}</b> بعد الشروق (مصباح LED أصفر دافئ 2700K).</span>`
+    : `<span>☀️ النهار الطبيعي (${s.dayHours.toFixed(1)} ساعة) يغطي الهدف بالكامل — لا حاجة لتشغيل الإضاءة الاصطناعية في هذا التاريخ.</span>`;
+
+  document.getElementById('dashLightBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>🌅 الشروق: <b>${fmtHour(s.sunrise)}</b></span><span>🌇 الغروب: <b>${fmtHour(s.sunset)}</b></span></div>
+    <div style="margin-bottom:6px;">⏱️ المؤقت الصباحي: <b style="color:var(--green);">${extra>0 ? fmtHour(onTime)+' إلى '+fmtHour(offTime) : 'مطفأ (نهار كافٍ)'}</b></div>
+    <div style="font-size:12px;color:var(--muted);">النهار الطبيعي ${s.dayHours.toFixed(1)} س + إضافي ${extra.toFixed(1)} س = <b>${target} ساعة</b></div>
+  `;
+
+  // 12-month chart
+  const months = ['ين','فب','مر','أب','مي','ين','يل','غش','شت','أك','نو','دج'];
+  const chart = document.getElementById('solarYearChart');
+  chart.innerHTML = months.map((m,i)=>{
+    const ms = calcSolarFes(`2026-${String(i+1).padStart(2,'0')}-15`);
+    const mExtra = Math.max(0, target - ms.dayHours);
+    const natH = Math.round((ms.dayHours / 16) * 110);
+    const artH = Math.round((mExtra / 16) * 110);
+    return `<div class="bar-col" title="${m}: طبيعي ${ms.dayHours.toFixed(1)}س + اصطناعي ${mExtra.toFixed(1)}س">
+      <div class="bar-stack"><div class="bar-art" style="height:${artH}px"></div><div class="bar-nat" style="height:${natH}px"></div></div>
+      <div class="bar-lbl">${m}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAll(){
+  const t = todayStr();
+  document.getElementById('todayBadge').textContent = t;
+  document.getElementById('qrDate').textContent = t;
+  document.getElementById('kpiFarmId').textContent = `ID: ${syncCfg.farmId}`;
+  document.getElementById('kpiSyncMode').textContent = syncCfg.firebaseUrl ? 'سحابي مفعل' : 'محلي أوفلاين';
+  updateSyncBadge(navigator.onLine, navigator.onLine ? (syncCfg.firebaseUrl ? 'متزامن سحابياً' : 'محلي جاهز') : 'وضع أوفلاين');
+
+  // Coops dropdowns
+  const coopOpts = state.coops.map(c=>`<option value="${c.id}">${c.name} (${c.count})</option>`).join('');
+  ['quickEggCoop','inbMale','inbFemale'].forEach(id=>{
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = coopOpts;
+    if(prev) el.value = prev;
+  });
+
+  // Dashboard Eggs
+  const todayEggs = state.eggsLog.filter(e=>e.date===t).reduce((s,e)=>s+e.count,0);
+  document.getElementById('kpiEggsToday').textContent = todayEggs;
+  document.getElementById('kpiEggsSub').textContent = `تاريخ ${t}`;
+
+  // Incubators
+  const activeIncs = state.incubators.filter(i=>i.eggs>0);
+  const totalIncEggs = activeIncs.reduce((s,i)=>s+i.eggs,0);
+  document.getElementById('kpiIncActive').textContent = activeIncs.length;
+  document.getElementById('kpiIncEggs').textContent = `${totalIncEggs} بيضة قيد الحضانة`;
+
+  document.getElementById('incubatorsList').innerHTML = state.incubators.map(inc=>{
+    const isLock = inc.day >= 18;
+    const temp = isLock ? '37.3°م' : '37.7°م';
+    const hum = isLock ? '70%' : '52%';
+    const pct = Math.round((inc.day / 21) * 100);
+    const phase = inc.eggs===0 ? 'شاغرة / تعقيم' : (inc.day===21 ? '🎉 يوم الفقس!' : (isLock ? '🔒 مرحلة الإغلاق (بدون تقليب)' : (inc.day===7||inc.day===14 ? '🔦 يوم الفحص الضوئي!' : '🔄 حضانة وتقليب تلقائي')));
+    return `<div class="card">
+      <div class="card-title"><span>${inc.name}</span><span class="badge ${isLock?'b-warn':'b-green'}">اليوم ${inc.day}/21</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${inc.role} • السلالة: <b>${inc.breed}</b> • الامتلاء: <b>${inc.eggs}/${inc.cap}</b></div>
+      <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin:6px 0 10px;">
+        <span>🌡️ الحرارة: <b>${temp}</b></span>
+        <span>💧 الرطوبة: <b>${hum}</b></span>
+        <span>${phase}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="stepIncDay('${inc.id}',1)">➕ يوم تالي</button>
+        <button class="btn btn-sm btn-outline" onclick="stepIncDay('${inc.id}',-1)">➖ تراجع</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteInc('${inc.id}')">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Coops list
+  document.getElementById('coopsList').innerHTML = state.coops.map(c=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border);font-size:13px;">
+      <div><b>${c.name}</b> <small style="color:var(--muted);">(${c.breed} • فقس ${c.hatchDate})</small></div>
+      <span class="badge b-green">${c.count} طائر</span>
+    </div>
+  `).join('');
+
+  // Sprouted barley
+  document.getElementById('sproutGrid').innerHTML = state.sproutTrays.map((d,i)=>`
+    <div style="border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;background:${d===7?'var(--ok-soft)':'#fff'};">
+      <div style="font-size:11px;color:var(--muted);">صينية ${i+1}</div>
+      <div style="font-size:16px;font-weight:900;color:var(--green);">يوم ${d}</div>
+      <div style="font-size:10px;font-weight:700;">${d===7?'✅ جاهزة للحصاد':(d===1?'💧 نقع البذور':'🚿 رش مرتين')}</div>
+    </div>
+  `).join('');
+
+  // Herbs log
+  document.getElementById('herbLogList').innerHTML = state.herbsLog.slice(0,5).map(h=>`<div>• <b>${h.herb}</b> — بتاريخ ${h.date}</div>`).join('');
+
+  // Finance
+  const capex = state.transactions.filter(x=>x.type==='CAPEX').reduce((s,x)=>s+x.amount,0);
+  const opex = state.transactions.filter(x=>x.type==='OPEX').reduce((s,x)=>s+x.amount,0);
+  const income = state.transactions.filter(x=>x.type==='INCOME').reduce((s,x)=>s+x.amount,0);
+  const netOpex = income - opex;
+  const roiPct = capex > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0,netOpex)/capex)*100))) : 0;
+
+  document.getElementById('kpiNetOpex').textContent = `${netOpex.toLocaleString()} د.م`;
+  document.getElementById('finCapex').textContent = `${capex.toLocaleString()} د.م`;
+  document.getElementById('finOpex').textContent = `${opex.toLocaleString()} د.م`;
+  document.getElementById('finIncome').textContent = `${income.toLocaleString()} د.م`;
+  document.getElementById('finProfitSub').textContent = `الصافي التشغيلي: ${netOpex.toLocaleString()} د.م`;
+  document.getElementById('roiPctBadge').textContent = `${roiPct}%`;
+  document.getElementById('roiBar').style.width = `${roiPct}%`;
+  document.getElementById('roiSummary').innerHTML = `رأس المال الأولي: <b>${capex.toLocaleString()} د.م</b> • المسترد من الأرباح التشغيلية: <b>${Math.max(0,netOpex).toLocaleString()} د.م</b> • المتبقي: <b>${Math.max(0,capex-Math.max(0,netOpex)).toLocaleString()} د.م</b>`;
+
+  document.getElementById('txTableBody').innerHTML = state.transactions.map(tx=>`
+    <tr>
+      <td>${tx.date}</td>
+      <td><span class="badge ${tx.type==='INCOME'?'b-ok':(tx.type==='CAPEX'?'b-gold':'b-warn')}">${tx.type}</span></td>
+      <td>${tx.desc}</td>
+      <td><b>${tx.amount} د.م</b></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteTx('${tx.id}')">×</button></td>
+    </tr>
+  `).join('');
+
+  // Orders
+  document.getElementById('ordersList').innerHTML = state.orders.map(o=>{
+    const msg = encodeURIComponent(`السلام عليكم ${o.name}، طلبيتكم من ضيعة البقالي (${o.item}) جاهزة للتوصيل اليوم إلى حي ${o.area}. شكراً لثقتكم!`);
+    return `<div style="border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="font-size:13px;"><b>${o.name}</b> — ${o.area}<br><small style="color:var(--muted);">${o.item}</small></div>
+      <div style="display:flex;gap:6px;">
+        <a class="btn btn-sm" style="text-decoration:none;background:#16A34A;" target="_blank" href="https://wa.me/${o.phone}?text=${msg}">💬 واتساب</a>
+        <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">×</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Dashboard Alerts
+  const alerts = [];
+  state.incubators.forEach(i=>{
+    if(i.eggs>0 && (i.day===7||i.day===14)) alerts.push(`<div class="alert-item alert-warn">🔦 تذكير: اليوم ${i.day} فحص ضوئي لـ <b>${i.name}</b></div>`);
+    if(i.eggs>0 && i.day===18) alerts.push(`<div class="alert-item alert-danger">🔒 إغلاق اليوم 18: أوقف التقليب وارفع الرطوبة إلى 70% في <b>${i.name}</b></div>`);
+  });
+  const readyTray = state.sproutTrays.indexOf(7);
+  if(readyTray >= 0) alerts.push(`<div class="alert-item alert-ok">🌱 صينية الشعير المستنبت رقم <b>${readyTray+1}</b> جاهزة للحصاد اليوم!</div>`);
+  alerts.push(`<div class="alert-item alert-ok">🦴 تأكد من توفر الكالسيوم الحر (صدف البحر / قشور البيض) في جميع الحظائر.</div>`);
+  document.getElementById('dashAlerts').innerHTML = alerts.join('');
+
+  // Simple SVG QR visual (offline)
+  document.getElementById('qrBox').innerHTML = `<svg viewBox="0 0 100 100" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#fff"/>
+    <rect x="6" y="6" width="26" height="26" fill="#1B4332"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#1B4332"/>
+    <rect x="68" y="6" width="26" height="26" fill="#1B4332"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#1B4332"/>
+    <rect x="6" y="68" width="26" height="26" fill="#1B4332"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#1B4332"/>
+    <rect x="40" y="10" width="8" height="8" fill="#1B4332"/><rect x="52" y="18" width="8" height="8" fill="#1B4332"/>
+    <rect x="40" y="36" width="20" height="20" fill="#D4AF37" rx="4"/><text x="50" y="50" font-size="11" font-weight="bold" text-anchor="middle" fill="#1B4332">BIO</text>
+    <rect x="68" y="42" width="10" height="10" fill="#1B4332"/><rect x="82" y="54" width="10" height="10" fill="#1B4332"/>
+    <rect x="44" y="68" width="10" height="10" fill="#1B4332"/><rect x="62" y="72" width="12" height="12" fill="#1B4332"/><rect x="80" y="80" width="12" height="12" fill="#1B4332"/>
+  </svg>`;
+
+  renderLighting();
+  calcBrooder();
+  runWhatIf();
+}
+
+/* Init */
+document.getElementById('lightDate').value = todayStr();
+document.getElementById('txDate').value = todayStr();
+document.getElementById('herbDate').value = todayStr();
+window.addEventListener('online', ()=>{ updateSyncBadge(true,'متصل'); pullFromFirebase(false); });
+window.addEventListener('offline', ()=> updateSyncBadge(false,'وضع أوفلاين'));
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+renderAll();
+if(navigator.onLine && syncCfg.firebaseUrl) pullFromFirebase(false);
+setInterval(()=>{
+  if(navigator.onLine && !document.hidden && syncCfg.firebaseUrl){
+    pullFromFirebase(false);
+  }
+}, 12000);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "ضيعة البقالي — El Bakkali Farm",
+  "short_name": "ضيعة البقالي",
+  "description": "النظام الذكي لإدارة الدواجن، الفقاسات، الإضاءة الفلكية، المحاسبة والبيطري — فاس ومولاي يعقوب",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#1B4332",
+  "background_color": "#FAF7F2",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
